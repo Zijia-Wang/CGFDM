@@ -31,7 +31,7 @@ __global__ void add_source_ricker_cu(Wave W, real_t *M, int it, int irk,
   if (idx < 1) {
 
     real_t t;
-    real_t rickerfc = 1.5;
+    real_t rickerfc = par.rickerfc;
     real_t tdelay = 1.2/rickerfc;
     tdelay = 1.0;
     real_t DT = par.DT;
@@ -107,6 +107,15 @@ void add_source_ricker(Wave W, real_t *M, int it, int irk)
   int jsrc = hostParams.NY / 2;
   int ksrc = hostParams.NZ / 2;
 
+#ifdef DynTrigger
+  int isrc = hostParams.p_srci;
+  int jsrc = hostParams.p_srcj;
+  int ksrc = hostParams.p_srck;
+#else
+  int isrc = hostParams.NX / 2;
+  int jsrc = hostParams.NY / 2;
+  int ksrc = hostParams.NZ / 2;
+#endif
   // transform to local index
 
   int isrc_local = isrc % ni;

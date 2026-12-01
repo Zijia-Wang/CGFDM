@@ -87,6 +87,7 @@ typedef struct {
   int num_recv;
   int p_srci, p_srcj, p_srck;   // point source for dynamic triggering 
   real_t rickerfc;
+  real_t alpha_Tn;  // normal stress dependent state 
 } Params;
 
 typedef struct {
