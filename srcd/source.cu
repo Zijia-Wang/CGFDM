@@ -103,10 +103,6 @@ void add_source_ricker(Wave W, real_t *M, int it, int irk)
   int nj = hostParams.nj;
   int nk = hostParams.nk;
 
-  int isrc = hostParams.NX / 2;
-  int jsrc = hostParams.NY / 2;
-  int ksrc = hostParams.NZ / 2;
-
 #ifdef DynTrigger
   int isrc = hostParams.p_srci;
   int jsrc = hostParams.p_srcj;
